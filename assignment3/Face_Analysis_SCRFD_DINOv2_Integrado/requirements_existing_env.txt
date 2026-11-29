@@ -1,0 +1,11 @@
+# Intended for existing Windows conda environment cvc-a2, Python 3.11.
+# Important: do not install OpenCV *headless* together with opencv-python.
+# torch/torchvision should use mutually compatible builds in your current CUDA environment.
+opencv-python==4.11.0.86
+numpy>=1.24,<2
+Pillow>=10
+transformers>=4.44,<5
+safetensors>=0.4
+onnxruntime>=1.18,<2
+insightface==0.7.3
+# torch, torchvision, scipy assumed already installed; avoid overwriting CUDA torch.
