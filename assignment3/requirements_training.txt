@@ -1,0 +1,8 @@
+# Training experiments on UTKFace; expression fine-tuning is run on Kaggle.
+numpy>=1.24,<2
+Pillow>=10
+torch>=2.2,<3
+torchvision>=0.17
+scikit-learn>=1.4,<2
+transformers>=4.44,<5
+matplotlib>=3.8,<4

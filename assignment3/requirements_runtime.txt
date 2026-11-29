@@ -1,0 +1,14 @@
+# Python 3.11 in the existing cvc-a2 environment.
+# Windows GPU setup already working: PyTorch CUDA 12.6 and onnxruntime-gpu 1.20.2.
+# If InsightFace already works, avoid reinstalling it (MSVC build can be required).
+opencv-python==4.11.0.86
+onnxruntime-gpu==1.20.2
+numpy>=1.24,<2
+Pillow>=10
+torch>=2.2,<3
+torchvision>=0.17
+transformers>=4.44,<5
+safetensors>=0.4
+scikit-learn>=1.4,<2
+psutil>=5.9
+# Additional runtime requirement: insightface==0.7.3 (already installed in cvc-a2).

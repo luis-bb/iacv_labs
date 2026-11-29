@@ -1,5 +1,0 @@
-# For a preconfigured environment cvc-a2 with working InsightFace + SCRFD:
-# install these ONLY if missing; keep your existing CUDA PyTorch build.
-transformers>=4.44,<5
-safetensors>=0.4.3
-psutil>=5.9

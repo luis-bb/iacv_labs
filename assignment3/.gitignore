@@ -1,0 +1,25 @@
+# Never commit credentials or personal biometric files.
+kaggle.json
+**/kaggle.json
+**/__pycache__/
+**/*.py[cod]
+**/.ipynb_checkpoints/
+**/.DS_Store
+*.log
+.env
+.venv/
+# Private identification data
+galeria_privada/*
+!galeria_privada/embeddings/
+galeria_privada/embeddings/*
+!galeria_privada/embeddings/.gitkeep
+**/staging/
+**/images/
+# Local raw datasets, training outputs and checkpoints created in experiments
+data/
+03_idade_genero/data/
+03_idade_genero/model_checkpoints/
+02_expressoes/fer_features/
+02_expressoes/*.zip
+01_benchmark_detecao/results/*/detections.csv
+05_webcam/resultados/*.csv

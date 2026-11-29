@@ -1,0 +1,11 @@
+# Use the same cvc-a2 environment or create an isolated Python 3.11 environment.
+# Requires InsightFace and a working GUI-enabled OpenCV installation.
+retina-face==0.0.19
+tf-keras>=2.16,<3
+tensorflow>=2.16,<2.21
+huggingface_hub>=0.26
+numpy>=1.24,<2
+pandas>=2
+matplotlib>=3.8,<4
+Pillow>=10
+ipykernel>=6
