@@ -202,10 +202,16 @@ def main(args, detector_factory, model_name, backend_info=""):
         image_files = {name.split("/images/", 1)[1]: name for name in images_zip.namelist()
                        if "/images/" in name and name.lower().endswith(".jpg")}
         print(f"Processing {len(samples)} WIDER Face validation images")
-        preview_indices = set(np.linspace(0, max(0, len(samples)-1),
-                                      min(args.preview_count, len(samples)), dtype=int))
+        # Artifact limit is independent of the number of images evaluated.
+        # With --save-first-images N, save previews for the first N images only.
+        if args.save_first_images is None:
+            preview_indices = set(np.linspace(0, max(0, len(samples) - 1),
+                                          min(args.preview_count, len(samples)), dtype=int))
+        else:
+            preview_indices = set(range(min(args.save_first_images, len(samples))))
 
         for idx, (relative, gt) in enumerate(samples):
+            save_this_image = (args.save_first_images is None or idx < args.save_first_images)
             filename = image_files.get(relative)
             if filename is None:
                 raise FileNotFoundError(f"Image missing in WIDER_val.zip: {relative}")
@@ -239,7 +245,7 @@ def main(args, detector_factory, model_name, backend_info=""):
 
             for j, d in enumerate(dets):
                 crop_path = ""
-                if args.save_crops and d["score"] >= args.eval_thresh and d["kps"] is not None:
+                if save_this_image and args.save_crops and d["score"] >= args.eval_thresh and d["kps"] is not None:
                     try:
                         aligned = face_align.norm_crop(img, landmark=d["kps"], image_size=112)
                         path = out / "aligned_faces" / Path(relative).parent / f"{Path(relative).stem}_face{j:03d}.jpg"
@@ -263,7 +269,7 @@ def main(args, detector_factory, model_name, backend_info=""):
                                    FN=len(valid_indices)-image_tp))
 
             # Conventional WIDER official-scorer prediction format (but AP below is custom).
-            if args.save_predictions:
+            if save_this_image and args.save_predictions:
                 pred_file = out / "wider_predictions" / Path(relative).with_suffix(".txt")
                 pred_file.parent.mkdir(parents=True, exist_ok=True)
                 with pred_file.open("w", encoding="utf-8") as f:
@@ -299,7 +305,8 @@ def main(args, detector_factory, model_name, backend_info=""):
                               "note": "WIDER Face lacks landmark ground truth; crop alignment accuracy not evaluated."},
                    parameters={"det_size": args.det_size, "det_thresh": args.det_thresh,
                                "eval_thresh": args.eval_thresh, "iou_thresh": args.iou_thresh,
-                               "device": args.device, "limit": args.limit},
+                               "device": args.device, "limit": args.limit,
+                               "save_first_images": args.save_first_images},
                    inference_providers=providers,
                    environment=dict(python=sys.version.split()[0], platform=platform.platform(),
                                     opencv=cv2.__version__, numpy=np.__version__))
@@ -319,7 +326,10 @@ def parse_cli(model_slug):
     p.add_argument("--download", action="store_true", help="Download/cache WIDER val ZIPs")
     p.add_argument("--images-zip", default="data/WIDER_val.zip")
     p.add_argument("--annotations-zip", default="data/wider_face_split.zip")
-    p.add_argument("--limit", type=int, default=20, help="First N original images; 0 = all 3226")
+    p.add_argument("--limit", type=int, default=20, help="First N images to EVALUATE; 0 = all 3226")
+    p.add_argument("--save-first-images", type=int, default=None,
+                   help="Save visualizations, aligned crops and WIDER TXT predictions only for first N images; "
+                        "does not limit metrics, detections.csv or per_image.csv")
     p.add_argument("--output", default=None)
     p.add_argument("--device", choices=("auto", "cpu", "cuda"), default="cpu")
     p.add_argument("--det-size", type=int, default=640, help="Target maximum side in pixels")
@@ -330,8 +340,10 @@ def parse_cli(model_slug):
     p.add_argument("--no-save-crops", dest="save_crops", action="store_false")
     p.add_argument("--no-save-predictions", dest="save_predictions", action="store_false")
     a = p.parse_args()
-    if a.limit < 0 or a.preview_count < 0 or a.det_size < 128 or a.det_size % 32:
-        p.error("Limit/preview must be >=0; --det-size must be >=128 and divisible by 32")
+    if (a.limit < 0 or a.preview_count < 0
+            or (a.save_first_images is not None and a.save_first_images < 0)
+            or a.det_size < 128 or a.det_size % 32):
+        p.error("Limit/preview/save-first-images must be >=0; --det-size must be >=128 and divisible by 32")
     if not 0 <= a.det_thresh <= a.eval_thresh <= 1 or not 0 < a.iou_thresh <= 1:
         p.error("Require 0 <= det-thresh <= eval-thresh <= 1, and 0 < IoU <= 1")
     if a.output is None:

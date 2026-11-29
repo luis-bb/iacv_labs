@@ -1,0 +1,12 @@
+# Windows/Linux with Python 3.11. Install into your existing cvc-a2 environment.
+# InsightFace wheel/build may require MSVC C++ Build Tools on Windows;
+# if already installed and importable, don't reinstall it.
+numpy>=1.24,<2
+opencv-python>=4.8
+Pillow>=10
+onnxruntime>=1.18,<2
+insightface==0.7.3
+torch>=2.2,<3
+transformers>=4.44,<5
+safetensors>=0.4.3
+psutil>=5.9
