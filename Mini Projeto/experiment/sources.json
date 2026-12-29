@@ -1,0 +1,26 @@
+{
+  "b3d.zip": [
+    1667578755,
+    "3a59da474e7b49d73a9f63bcffa8ca990165d591524baf24b1f8b2ef131b7374"
+  ],
+  "ra3.part": [
+    104857600,
+    "1b3526f03c83631a0993941959a0301a0c777996518c9bff4d4cf3e495b86b7f"
+  ],
+  "ra4.part": [
+    104857600,
+    "1a5b98a3281e73104ac0ebdc9e112645918e4a300d0687806cedc57c8c1bb58f"
+  ],
+  "ra5.part": [
+    104857600,
+    "a0c33c2c04b9b7a7a9e607c690740c8fdf7a792028abf0c23f46a413df0f6575"
+  ],
+  "ra6.part": [
+    104857600,
+    "ce7a2a5b4d975abb1f9dd5ebad5145444f63f36275ea2264ee2091435a9bdac3"
+  ],
+  "vis_train.zip": [
+    775946240,
+    "7fe5b8b386efeb7b69494f5c3c2929f768c07aa4264dcbd3bef13417b8bf084a"
+  ]
+}

@@ -1,0 +1,16 @@
+video,start,end,model,tracks,case,ids,annotated_frame,tp,fp,fn
+video_000,645,704,base,10,pesado_2,6 6,660,4,0,0
+video_000,645,704,b,10,pesado_2,7 7,660,4,0,0
+video_000,645,704,c,10,pesado_2,7 7,660,4,0,0
+video_000,645,704,d,11,pesado_2,7 7,660,4,0,0
+video_000,645,704,e,11,pesado_2,7 7,660,4,0,0
+video_005,459,518,base,11,passadeira,7 7 7 7 7,500,8,0,0
+video_005,459,518,b,11,passadeira,7 7 7 7 7,500,8,0,0
+video_005,459,518,c,11,passadeira,7 7 7 7 7,500,8,0,0
+video_005,459,518,d,11,passadeira,7 7 7 7 7,500,8,0,0
+video_005,459,518,e,11,passadeira,7 7 7 7 7,500,8,0,0
+video_011,0,59,base,1,inicio,1 1,0,1,0,0
+video_011,0,59,b,1,inicio,1 1,0,1,0,0
+video_011,0,59,c,1,inicio,1 1,0,1,0,0
+video_011,0,59,d,1,inicio,1 1,0,1,0,0
+video_011,0,59,e,1,inicio,1 1,0,1,0,0
