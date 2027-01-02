@@ -1,0 +1,17 @@
+video,gate,kind,reference,predicted,error
+video_000,SO,entry,9,9,0
+video_000,SE,exit,8,8,0
+video_005,NO,entry,1,1,0
+video_005,NO,exit,1,1,0
+video_005,NE,entry,4,4,0
+video_005,NE,exit,3,3,0
+video_005,SE,entry,3,3,0
+video_005,SE,exit,8,3,-5
+video_005,SO,entry,9,9,0
+video_005,SO,exit,4,4,0
+video_011,N,entry,1,1,0
+video_011,N,exit,2,2,0
+video_011,E,entry,4,4,0
+video_011,E,exit,0,0,0
+video_011,S,entry,0,0,0
+video_011,S,exit,1,1,0

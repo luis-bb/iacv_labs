@@ -1,0 +1,14 @@
+{
+  "high": 0.3,
+  "max_gap_frames": 15,
+  "alignment_fallbacks": 0,
+  "auxiliary": {
+    "size": 768,
+    "gamma": 1.0
+  },
+  "candidates_roi": 1090,
+  "confirmed_tracks": 6,
+  "observed": 1084,
+  "flow": 2,
+  "interpolated": 0
+}

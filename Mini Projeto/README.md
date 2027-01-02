@@ -139,6 +139,20 @@ Por predefinição, as saídas ficam em `results/video_000/`, `results/video_005
 
 Em `tracks.csv`, `observed` indica uma observação, `flow` uma estimativa por fluxo ótico e `interpolated` uma interpolação. Os IDs são locais a cada vídeo. O mesmo veículo pode originar vários fragmentos. Os ficheiros JSONL e a subpasta `auxiliary/` permitem reutilizar as deteções.
 
+## Resultados para o relatório
+
+Os resultados dos vídeos 000, 005 e 011 estão em [results](results/). Para o relatório, usar `journeys.csv` para os percursos, `gates.csv` para as contagens e médias de espera, e `vehicles.csv` para os tempos individuais. `trajectories.csv` contém as posições por fotograma. Cada pasta inclui imagens da cena, da deteção e do seguimento.
+
+As [tabelas de avaliação](comparison/task6/) usam a linha SE revista do vídeo 005. A [configuração original e os respetivos resultados](comparison/task6/baseline/) permitem comparar as duas versões. O [protocolo e as limitações](TAREFA_6.md) descrevem a amostra e a correção. Os [apontamentos](Apontamentos_Tarefas_4-6.pdf) incluem figuras e tabelas.
+
+A [reprodução animada](apontamentos/figuras/replay_tarefas_4-6.gif) mostra a entrada e a saída do pesado recuperado no vídeo 000 e um exemplo de espera junto à linha SE.
+
+Com as dependências instaladas, é possível reproduzir a avaliação a partir dos CSV e das deteções filtradas incluídos no repositório, sem voltar a executar o detetor.
+
+```bash
+python -m experiment.evaluate --output results/reavaliacao
+```
+
 ## Linux
 
 Os comandos equivalentes para uma instalação com Python 3.12 são os seguintes. A validação desta cópia foi feita em Windows x64, em CPU.

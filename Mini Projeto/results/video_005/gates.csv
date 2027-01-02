@@ -1,0 +1,5 @@
+gate,entries,exits,wait_samples,mean_wait_s
+NO,1,1,1,3.252376
+NE,4,3,2,1.457958
+SE,3,8,2,0.924655
+SO,9,4,2,0.0

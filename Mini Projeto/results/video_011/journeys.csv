@@ -1,0 +1,7 @@
+track_id,status,entry_gate,entry_s,exit_gate,exit_s,travel_s
+1,unknown,,,,,
+2,complete,E,3.204835,N,10.069824,6.864989
+3,complete,N,4.667063,S,8.159042,3.491979
+4,complete,E,7.792117,N,14.522754,6.730637
+5,entry_only,E,10.67856,,,
+6,entry_only,E,13.722188,,,

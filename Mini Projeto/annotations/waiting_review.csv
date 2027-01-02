@@ -1,0 +1,9 @@
+video,track_id,gate,entry_frame,start_first,start_last,description
+video_000,7,SE,52,27,35,azul na faixa exterior
+video_000,16,NO,184,147,155,carrinha branca atrás do par
+video_000,24,NE,221,189,197,branco com teto escuro
+video_000,32,NO,281,242,250,azul atrás do vermelho
+video_000,50,NE,407,368,376,vermelho em marcha lenta
+video_000,54,SE,442,405,413,cinzento na faixa exterior
+video_000,79,NE,667,638,646,vermelho atrás do azul
+video_000,108,NE,855,801,809,branco seguido do vermelho

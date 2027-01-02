@@ -1,0 +1,42 @@
+video,track_id,description,entry_gate,entry_frame,exit_gate,exit_frame,wait_start
+video_000,8,pesado comprido imobilizado,SO,85,SE,180,
+video_000,9,escuro atrás do pesado,SO,111,,,free
+video_000,11,cinzento na faixa exterior,SO,116,,,free
+video_000,13,claro seguinte,SO,127,,,free
+video_000,10,escuro a sair,,,SE,103,
+video_000,7,azul a sair,,,SE,120,
+video_000,81,cisterna branca,SO,700,SE,805,
+video_000,85,claro junto à cedência,SO,735,,,
+video_000,105,preto ao lado da fila,SO,783,,,free
+video_000,93,branco atrás do claro,SO,820,,,772
+video_000,111,azul junto ao branco,SO,825,,,free
+video_000,89,claro a sair,,,SE,720,
+video_000,96,azul a sair,,,SE,764,
+video_000,87,escuro após a cisterna,,,SE,820,
+video_000,94,branco a sair,,,SE,839,
+video_005,1,azul escuro já em circulação,,,SO,182,
+video_005,3,azul escuro em baixo,SO,7,SE,150,
+video_005,4,claro junto à saída inicial,,,SE,14,
+video_005,5,cinzento faixa exterior,SE,50,NE,323,free
+video_005,6,branco já em espera,SE,73,SO,461,
+video_005,7,preto já na faixa exterior,,,SE,94,
+video_005,8,preto no interior da rotunda,,,NO,285,
+video_005,10,branco de tejadilho preto,SO,34,SE,171,
+video_005,12,preto vindo de cima,NE,50,SO,268,
+video_005,14,branco com teto de abrir,SO,143,SE,267,
+video_005,15,branco à esquerda do par,SO,168,NE,432,free
+video_005,16,escuro de tejadilho claro,NE,240,SO,507,170
+video_005,17,preto na faixa interior,SO,230,NE,475,free
+video_005,18,cinzento na faixa exterior,SO,217,SE,334,
+video_005,21,escuro na faixa exterior,SO,310,SE,422,
+video_005,22,branco na passadeira,NO,445,,,345
+video_005,23,cinzento à frente do azul,NE,365,,,
+video_005,24,escuro na faixa exterior,SO,370,SE,492,
+video_005,26,azul atrás do cinzento,NE,413,,,free
+video_005,27,azul junto à cedência,SE,465,,,420
+video_005,29,preto na aproximação final,SO,454,,,
+video_011,2,azul petróleo,E,96,N,302,free
+video_011,3,cinzento,N,140,S,245,free
+video_011,4,azul escuro,E,234,N,435,free
+video_011,5,vermelho,E,320,,,free
+video_011,6,azul claro,E,411,,,free

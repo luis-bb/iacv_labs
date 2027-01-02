@@ -1,0 +1,15 @@
+{
+  "video": "video_005.mp4",
+  "width": 1280,
+  "height": 720,
+  "fps": 29.97002997002997,
+  "frames": 519,
+  "reported_frames": 519,
+  "duration_s": 17.3173,
+  "weights": "yolo11s-obb.pt",
+  "size": 1024,
+  "gamma": 1.0,
+  "low": 0.1,
+  "device": "cpu",
+  "detection_s": 34.532243166991975
+}
